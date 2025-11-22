@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yummy</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-..."
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Tailwind CDN for quick test (replace with compiled CSS in production) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom styles (minimal, keep in css/style.css) -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="bg-[#0d0d0d] text-[#f9f6f6] overflow-hidden">
+    <!-- loading -->
+    <div
+      id="loadingScreen"
+      class="loading-screen fixed inset-0 bg-black flex items-center justify-center z-[999]"
+    >
+      <i class="fa fa-spinner fa-spin text-5xl"></i>
+    </div>
+
+    <!-- side-nav-menu -->
+    <div
+      id="sideNav"
+      class="side-nav-menu fixed top-0 left-0 h-screen flex z-[99]"
+    >
+      <div
+        class="nav-tab bg-[#0d0d0d] text-white flex flex-col justify-between h-screen p-4 w-64"
+      >
+        <div>
+          <ul class="links list-none overflow-hidden space-y-2">
+            <li
+              onclick="showSearchInputs(); closeSideNav()"
+              class="py-2 relative cursor-pointer"
+            >
+              Search
+            </li>
+            <li
+              onclick="getCategories(); closeSideNav()"
+              class="py-2 relative cursor-pointer"
+            >
+              Categories
+            </li>
+            <li
+              onclick="getArea(); closeSideNav()"
+              class="py-2 relative cursor-pointer"
+            >
+              Area
+            </li>
+            <li
+              onclick="getIngredients(); closeSideNav()"
+              class="py-2 relative cursor-pointer"
+            >
+              Ingredients
+            </li>
+            <li
+              onclick="showContacts(); closeSideNav()"
+              class="py-2 relative cursor-pointer"
+            >
+              Contact Us
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-footer">
+          <div class="icons flex gap-3 mb-3">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fas fa-globe"></i>
+          </div>
+          <div class="footer text-sm">
+            <p>Copyright © 2019 All Rights<br />Reserved.</p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="nav-header bg-white text-black flex flex-col justify-between py-4 px-2 items-center w-20"
+      >
+        <img class="logo w-[50px]" src="images/logo.png" alt="logo" />
+        <i
+          id="openCloseIcon"
+          class="open-close-icon cursor-pointer fa fa-bars text-2xl"
+        ></i>
+        <div class="text-sm">
+          <i class="fas fa-globe"></i><br />
+          <i class="fas fa-share-nodes"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- searchContainer -->
+    <div id="searchContainer" class="max-w-5xl mx-auto px-4 mt-6"></div>
+
+    <div class="min-h-screen relative">
+      <div
+        id="innerLoading"
+        class="inner-loading-screen absolute inset-0 flex items-center justify-center z-9 hidden"
+      >
+        <i class="fa fa-spinner fa-spin text-5xl"></i>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4">
+        <div
+          id="rowData"
+          class="grid grid-cols-1 md:grid-cols-4 gap-6 py-10"
+        ></div>
+      </div>
+    </div>
+
+    <!-- js files -->
+    <script src="js/index.js"></script>
+  </body>
+</html>

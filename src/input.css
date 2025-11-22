@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* preserve some original custom rules */
+:root {
+  --yummy-bg: #0d0d0d;
+  --yummy-text: #f9f6f6;
+  --yummy-layer: rgba(249, 246, 246, 0.79);
+}
+
+html,
+body {
+  background-color: var(--yummy-bg);
+  color: var(--yummy-text);
+  height: 100%;
+}
+
+/* Nav tab background like original */
+.nav-tab {
+  background-color: var(--yummy-bg);
+}
+
+/* logo size */
+.logo {
+  width: 50px;
+}
+
+/* meal-layer hover */
+.meal-layer {
+  width: 100%;
+  height: 100%;
+  background-color: var(--yummy-layer);
+  top: 100%;
+  transition: 0.5s;
+}
+.meal:hover .meal-layer {
+  top: 0;
+}
+
+/* z-index like original */
+.side-nav-menu {
+  z-index: 99;
+}
+
+/* loading screens */
+.loading-screen {
+  z-index: 999;
+  display: flex;
+}
+.inner-loading-screen {
+  position: absolute;
+  z-index: 9;
+  background-color: var(--yummy-bg);
+  display: flex;
+}
+
+/* small utility */
+.cursor-pointer {
+  cursor: pointer;
+}
+.alert {
+  width: fit-content;
+}
+
+/* icon hack preserved */
+.fa-x:before {
+  content: "\58";
+}
+i:hover {
+  cursor: pointer;
+}
